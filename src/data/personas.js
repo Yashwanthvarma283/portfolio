@@ -11,15 +11,16 @@ export const PERSONAS = {
   hr: {
     id: 'hr',
     name: 'HR',
-    blurb: 'Education, credentials, resume',
+    blurb: 'Experience, journey & achievements',
     welcome: 'Prepared for HR and hiring teams',
-    sections: ['snapshot', 'experience', 'credentials', 'contact'],
+    sections: ['lineup', 'journey', 'achievements', 'join'],
   },
   recruiter: {
     id: 'recruiter',
     name: 'Recruiter',
     blurb: 'Skills, live projects, experience',
     welcome: 'Prepared for recruiters',
+    upcoming: true,
     sections: ['snapshot', 'projects', 'experience', 'credentials', 'contact'],
   },
   developer: {
@@ -27,6 +28,7 @@ export const PERSONAS = {
     name: 'Developer',
     blurb: 'Code, stacks, repositories',
     welcome: 'Prepared for engineers',
+    upcoming: true,
     sections: ['projects', 'capstones', 'about', 'experience', 'contact'],
   },
   visitor: {
@@ -34,6 +36,7 @@ export const PERSONAS = {
     name: 'Visitor',
     blurb: 'The story and the work',
     welcome: 'Welcome',
+    upcoming: true,
     sections: ['about', 'projects', 'credentials', 'contact'],
   },
 };
@@ -44,6 +47,9 @@ export const SECTION_LABELS = {
   snapshot: 'Snapshot',
   about: 'About',
   experience: 'Experience',
+  journey: 'My Journey',
+  certificates: 'Certificates',
+  achievements: 'Achievements',
   projects: 'Projects',
   capstones: 'Capstones',
   credentials: 'Credentials',

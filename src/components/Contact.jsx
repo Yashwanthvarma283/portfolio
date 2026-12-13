@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { EnvelopeSimple, Phone, LinkedinLogo, GithubLogo, ArrowUpRight, CopySimple, Check } from '@phosphor-icons/react';
 import { portfolioData } from '../data/portfolioData';
+import { buildGmailComposeUrl } from '../lib/mail';
 
 const REVEAL = {
   hidden: { opacity: 0, y: 20 },
@@ -61,7 +62,9 @@ export default function Contact() {
           className="flex flex-wrap items-center gap-3 mb-12"
         >
           <a
-            href={`mailto:${portfolioData.email}`}
+            href={buildGmailComposeUrl({ to: portfolioData.email })}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-ink-900 dark:bg-paper-100 text-paper-100 dark:text-ink-900 font-mono text-xs md:text-sm uppercase tracking-widest hover:bg-accent dark:hover:bg-accent dark:hover:text-white transition-all duration-240 btn-press shadow-md"
           >
             <EnvelopeSimple size={16} weight="bold" />

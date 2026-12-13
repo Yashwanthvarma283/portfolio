@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Download, ArrowUpRight } from '@phosphor-icons/react';
 import { portfolioData } from '../data/portfolioData';
+import { buildGmailComposeUrl } from '../lib/mail';
 import { useProfile } from '../context/ProfileContext';
 
 const FACTS = (d) => [
@@ -96,7 +97,9 @@ export default function Snapshot() {
             <Download size={15} weight="bold" /> Download resume
           </a>
           <a
-            href={`mailto:${portfolioData.email}`}
+            href={buildGmailComposeUrl({ to: portfolioData.email })}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink-800 dark:text-paper-200 border border-paper-400 dark:border-ink-600 px-5 py-2.5 rounded-full hover:border-accent hover:text-accent transition-all duration-240 btn-press"
           >
             Email me

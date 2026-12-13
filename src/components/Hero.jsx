@@ -94,7 +94,15 @@ export default function Hero({ ready = true }) {
 
         {/* Art layer: giant name behind the bust, bust, callouts */}
         <div className="relative h-[min(58dvh,430px)] border-b border-ink-900/70 dark:border-paper-100/60 lg:border-b-0 lg:absolute lg:inset-0 lg:h-auto">
-          <div ref={giantRef} className="absolute inset-x-0 top-[20%] lg:top-[9%] z-0 pointer-events-none select-none">
+          <div ref={giantRef} className="absolute inset-x-0 top-[12%] lg:top-[3%] z-0 pointer-events-none select-none flex flex-col items-center">
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 10 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="label-mono uppercase tracking-[0.24em] text-accent mb-1"
+            >
+              Racharla
+            </motion.span>
             <div className="overflow-hidden pb-[0.08em]">
               <motion.h1
                 initial={{ y: '110%' }}

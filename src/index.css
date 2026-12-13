@@ -16,19 +16,15 @@
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
 
-  /* Custom cursor — hidden when JS cursor active */
-  html.custom-cursor-active,
-  html.custom-cursor-active * {
-    cursor: none !important;
+  /* Hide page side scrollbar (Lenis / native scrolling stays active) */
+  html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #FAF9F6; }
-  .dark ::-webkit-scrollbar-track { background: #141210; }
-  ::-webkit-scrollbar-thumb { background: #CFC9BE; border-radius: 3px; }
-  .dark ::-webkit-scrollbar-thumb { background: #302C28; }
-  ::-webkit-scrollbar-thumb:hover { background: #C2622D; }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* ─── Utility Classes ────────────────────────────────────────── */
@@ -156,6 +152,81 @@
   scrollbar-width: none;
 }
 .siri-fade::-webkit-scrollbar { display: none; }
+
+/* AI Assistant Orb Halo, Ripple & Ask-for-Help Animations */
+.va-orb-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.va-orb-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(191, 90, 242, 0.48);
+  pointer-events: none;
+  animation: vaRingPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.va-orb-ring-2 {
+  inset: -12px;
+  border-color: rgba(100, 210, 255, 0.35);
+  animation-delay: 1.4s;
+}
+@keyframes vaRingPulse {
+  0% { transform: scale(0.86); opacity: 0.75; }
+  70% { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+.va-orb-spin {
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  border-top-color: #64d2ff;
+  border-right-color: #bf5af2;
+  pointer-events: none;
+  animation: siri-spin 1.05s linear infinite;
+}
+.va-hint-pill {
+  position: relative;
+  overflow: hidden;
+  animation: vaFloat 3.4s ease-in-out infinite;
+}
+.va-hint-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: vaSheen 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes vaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes vaSheen {
+  0%, 45% { transform: translateX(-120%); }
+  75%, 100% { transform: translateX(120%); }
+}
+.va-ping-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #EC6A2C;
+  flex-shrink: 0;
+}
+.va-ping-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid #EC6A2C;
+  animation: vaRingPulse 2s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .siri-blob, .siri-glow { animation: none; }
+  .siri-blob, .siri-glow, .va-orb-ring, .va-orb-spin, .va-hint-pill, .va-hint-pill::after, .va-ping-dot::after { animation: none !important; }
 }

@@ -68,14 +68,17 @@ export default function Navbar({ isDark, toggleTheme }) {
           {/* Monogram / Brand */}
           <button
             onClick={() => scrollTo('hero')}
-            className="group flex items-center gap-2.5 btn-press"
+            className="group flex flex-col items-start text-left btn-press gap-0.5"
             aria-label="Back to top"
           >
-            <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center font-mono text-[11px] font-bold text-white tracking-tight">
-              YVR
+            <span className="font-mono text-[12px] font-bold tracking-widest text-ink-900 dark:text-paper-100 uppercase">
+              PORTFOLIO
             </span>
-            <span className="hidden sm:block font-sans text-sm font-semibold text-ink-700 dark:text-paper-300 tracking-tight group-hover:text-accent dark:group-hover:text-accent transition-colors duration-200">
-              {portfolioData.firstName}
+            <span className="font-mono text-[11px] tracking-wider text-ink-600 dark:text-paper-400 uppercase">
+              SOFTWARE ENGINEER · 2027 GRAD
+            </span>
+            <span className="font-mono text-[11px] tracking-wider font-semibold text-accent uppercase">
+              HR DOSSIER
             </span>
           </button>
 

@@ -66,5 +66,32 @@ drop policy if exists "owner deletes files" on storage.objects;
 create policy "owner deletes files"
   on storage.objects for delete using (bucket_id = 'portfolio' and public.is_owner());
 
--- 5) AFTER creating your user in Authentication > Users, register it as the owner:
+-- 5) Public visit counter for the HR / Dispatch queue ticket
+create table if not exists public.visit_counters (
+  key text primary key,
+  count integer not null default 0
+);
+alter table public.visit_counters enable row level security;
+
+create or replace function public.increment_visit_counter(counter_key text, seed integer default 0)
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  next_count integer;
+begin
+  insert into public.visit_counters (key, count)
+  values (counter_key, seed + 1)
+  on conflict (key) do update
+    set count = greatest(public.visit_counters.count, seed) + 1
+  returning count into next_count;
+  return next_count;
+end;
+$$;
+revoke all on function public.increment_visit_counter(text, integer) from public;
+grant execute on function public.increment_visit_counter(text, integer) to anon, authenticated;
+
+-- 6) AFTER creating your user in Authentication > Users, register it as the owner:
 --    insert into public.site_owner (id) select id from auth.users where email = 'YOUR_EMAIL_HERE';
