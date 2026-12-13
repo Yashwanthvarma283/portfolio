@@ -30,13 +30,17 @@ export default function KerbNight({ config }) {
     s.tilt += (clamp(lenisVelocity() * 0.012, -14, 14) - s.tilt) * Math.min(1, dt * 6);
     const sway = Math.sin(s.t * 0.5) * 0.06;
 
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const rxEff = isMobile ? Math.min(340, window.innerWidth * 0.88) : RX * 0.86;
+    const yAmp = isMobile ? 140 : 250;
+
     pcs.current.forEach((el, i) => {
       if (!el) return;
       const th = (i - s.c - sway) * (sta ? 17 : GAP);
       const a = Math.abs(th);
       const k = clamp(a / WIN);
-      const x = Math.sin((th * Math.PI) / 180) * RX * 0.86;
-      const y = (1 - Math.cos((th * Math.PI) / 180)) * 250 + Math.sin(s.t * 1.3 + i * 1.7) * 7 - 20;
+      const x = Math.sin((th * Math.PI) / 180) * rxEff;
+      const y = (1 - Math.cos((th * Math.PI) / 180)) * yAmp + Math.sin(s.t * 1.3 + i * 1.7) * 7 - 20;
       const sc = 0.74 + 0.22 * k;
       const flip = sta ? 0 : seg(-th, 14, 46);
       const ry = th * 0.45 - 180 * flip;

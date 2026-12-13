@@ -247,6 +247,7 @@ export default function PulpJourneyLedger({ data }) {
                   </div>
 
                   <p
+                    className="pj-row-summary"
                     style={{
                       margin: '12px 0 0 32px',
                       fontSize: 15,
@@ -257,13 +258,63 @@ export default function PulpJourneyLedger({ data }) {
                   >
                     {step.institution} — {step.summary}
                   </p>
+
+                  {isOn && (
+                    <div className="pj-mobile-detail">
+                      <p style={{ margin: '12px 0 0', fontSize: 14, lineHeight: 1.65, color: 'rgba(14,15,17,0.84)' }}>
+                        {step.note}
+                      </p>
+                      <div
+                        style={{
+                          marginTop: 14,
+                          paddingTop: 12,
+                          borderTop: '1px solid rgba(14,15,17,0.14)',
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 10,
+                        }}
+                      >
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                          {(step.tags || []).map((tag) => (
+                            <span
+                              key={tag}
+                              className="t-mono"
+                              style={{
+                                padding: '4px 10px',
+                                border: '1px solid rgba(14,15,17,0.22)',
+                                borderRadius: 99,
+                                fontSize: 10,
+                                color: '#0E0F11',
+                                background: '#E8DFD0',
+                              }}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <span
+                          className="t-mono"
+                          style={{
+                            padding: '4px 10px',
+                            border: '1.5px solid #EC6A2C',
+                            color: '#EC6A2C',
+                            fontSize: 10,
+                          }}
+                        >
+                          {step.stamp || step.period}
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </li>
               );
             })}
           </ol>
 
           {/* Right: Sticky Archival Dossier Card (stays in place smoothly through the last item) */}
-          <div>
+          <div className="pj-sticky-wrap">
             <figure
               className="pj-sticky"
               style={{

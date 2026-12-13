@@ -35,15 +35,25 @@ export default function IronProgrammePile({ data }) {
       return;
     }
 
-    const st = ScrollTrigger.create({
-      trigger: el,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (s) => set(s.progress),
-      onRefresh: (s) => set(s.progress),
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', () => {
+      const st = ScrollTrigger.create({
+        trigger: el,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: (s) => set(s.progress),
+        onRefresh: (s) => set(s.progress),
+      });
+      set(st.progress);
+      return () => st.kill();
     });
-    set(st.progress);
-    return () => st.kill();
+    mm.add('(max-width: 899px)', () => {
+      cards.forEach((c) => {
+        c.style.transform = '';
+        c.style.filter = '';
+      });
+    });
+    return () => mm.revert();
   }, [data]);
 
   if (!data || !data.items) return null;
@@ -61,12 +71,14 @@ export default function IronProgrammePile({ data }) {
     >
       <div
         ref={tallRef}
+        className="iron-pile-tall"
         style={{
           position: 'relative',
           height: `calc(100svh + ${Math.max(150, data.items.length * 60)}vh)`,
         }}
       >
         <div
+          className="iron-pile-sticky"
           style={{
             position: 'sticky',
             top: 0,
@@ -107,6 +119,7 @@ export default function IronProgrammePile({ data }) {
 
           <div
             ref={stageRef}
+            className="iron-pile-stage"
             style={{
               position: 'relative',
               margin: '44px auto 0',
@@ -133,6 +146,7 @@ export default function IronProgrammePile({ data }) {
                 <article
                   key={c.name + k}
                   data-iron-pile
+                  className="iron-pile-card"
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -148,7 +162,7 @@ export default function IronProgrammePile({ data }) {
                     willChange: 'transform',
                   }}
                 >
-                  <div style={{ position: 'relative', overflow: 'hidden', borderRight: '1px solid rgba(244,241,234,0.14)' }}>
+                  <div className="iron-pile-media" style={{ position: 'relative', overflow: 'hidden', borderRight: '1px solid rgba(244,241,234,0.14)' }}>
                     <img
                       src={imgSrc}
                       alt={c.name}

@@ -76,6 +76,7 @@ export default function OwnerStudio({
       aria-label="Owner Portfolio Data Studio"
     >
       <div
+        className="os-modal"
         style={{
           width: '100%',
           maxWidth: '1180px',
@@ -90,6 +91,7 @@ export default function OwnerStudio({
       >
         {/* Top Bar */}
         <div
+          className="os-topbar"
           style={{
             padding: '18px 24px',
             borderBottom: '1px solid rgba(225,229,234,0.16)',
@@ -189,9 +191,10 @@ export default function OwnerStudio({
         )}
 
         {/* Body: Sidebar Tabs + Form Content */}
-        <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', flex: 1, minHeight: 0 }}>
+        <div className="os-body" style={{ display: 'grid', gridTemplateColumns: '240px 1fr', flex: 1, minHeight: 0 }}>
           {/* Sidebar */}
           <div
+            className="os-sidebar"
             style={{
               borderRight: '1px solid rgba(225,229,234,0.14)',
               padding: '16px 12px',
@@ -205,6 +208,7 @@ export default function OwnerStudio({
               <button
                 key={t.id}
                 type="button"
+                className="os-tab-btn"
                 onClick={() => setTab(t.id)}
                 style={{
                   textAlign: 'left',
@@ -223,9 +227,9 @@ export default function OwnerStudio({
           </div>
 
           {/* Content Panel */}
-          <div style={{ padding: '24px 28px', overflowY: 'auto' }}>
+          <div className="os-content" style={{ padding: '24px 28px', overflowY: 'auto' }}>
             {tab === 'myself' && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '18px' }}>
+              <div className="os-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '18px' }}>
                 <div>
                   <span style={lbl}>Full Name</span>
                   <input style={inp} value={draft.name || ''} onChange={(e) => setField('name', e.target.value)} />
@@ -322,6 +326,7 @@ export default function OwnerStudio({
                 {(draft.experience || []).map((ex, i) => (
                   <div
                     key={ex.id || i}
+                    className="os-grid-2"
                     style={{ padding: '18px', border: '1px solid rgba(225,229,234,0.2)', background: '#121418', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}
                   >
                     <div>
@@ -431,6 +436,7 @@ export default function OwnerStudio({
                 {(draft.projects || []).map((pr, i) => (
                   <div
                     key={pr.id || i}
+                    className="os-grid-2"
                     style={{ padding: '18px', border: '1px solid rgba(225,229,234,0.2)', background: '#121418', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}
                   >
                     <div>
@@ -559,6 +565,7 @@ export default function OwnerStudio({
                 {(draft.capstones || []).map((cp, i) => (
                   <div
                     key={cp.id || i}
+                    className="os-grid-2"
                     style={{ padding: '18px', border: '1px solid rgba(225,229,234,0.2)', background: '#121418', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}
                   >
                     <div>
@@ -639,6 +646,7 @@ export default function OwnerStudio({
                 {(draft.credentials || []).map((cr, i) => (
                   <div
                     key={cr.id || i}
+                    className="os-grid-2"
                     style={{ padding: '18px', border: '1px solid rgba(225,229,234,0.2)', background: '#121418', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}
                   >
                     <div>
@@ -721,6 +729,7 @@ export default function OwnerStudio({
                 {(draft.skills || []).map((sk, i) => (
                   <div
                     key={i}
+                    className="os-grid-skill"
                     style={{ padding: '16px', border: '1px solid rgba(225,229,234,0.2)', background: '#121418', display: 'grid', gridTemplateColumns: '260px 1fr', gap: '12px' }}
                   >
                     <div>
@@ -756,6 +765,7 @@ export default function OwnerStudio({
                 {(draft.collabInterests || []).map((ci, i) => (
                   <div
                     key={ci.id || i}
+                    className="os-grid-2"
                     style={{ padding: '16px', border: '1px solid rgba(225,229,234,0.2)', background: '#121418', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}
                   >
                     <div>

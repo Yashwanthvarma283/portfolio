@@ -69,6 +69,7 @@ export default function CircuitDirectory({ data }) {
                 onMouseEnter={() => setHovered(idx)}
                 onMouseLeave={() => setHovered(null)}
                 data-cursor="ENTER WING"
+                className="cd-row"
                 style={{
                   position: 'relative',
                   display: 'grid',
@@ -139,6 +140,7 @@ export default function CircuitDirectory({ data }) {
                 </span>
 
                 <span
+                  className="cd-thumb-wrap"
                   style={{
                     position: 'relative',
                     height: 82,

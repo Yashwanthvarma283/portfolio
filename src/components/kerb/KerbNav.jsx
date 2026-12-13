@@ -56,6 +56,30 @@ export default function KerbNav({ navItems = [], personaName = 'PORTFOLIO', onOp
     }, 220);
   };
 
+  const navRef = root;
+  const pointerFocusedRef = useRef(false);
+
+  useEffect(() => {
+    const onPointerDown = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setMenuOpen(false);
+        setProfilesOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setProfilesOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [navRef]);
+
   useEffect(() => {
     return () => {
       if (profileTimer.current) clearTimeout(profileTimer.current);
@@ -115,18 +139,21 @@ export default function KerbNav({ navItems = [], personaName = 'PORTFOLIO', onOp
     <nav ref={root} className={`k-nav ${tone === 'white' ? 'is-white' : ''} ${menuOpen ? 'is-open' : ''}`} aria-label="Main">
       <a href="#hero" className="k-logo" onClick={(e) => go(e, '#hero')}>
         <span className="k-logo-line">PORTFOLIO</span>
-        <span className="k-logo-line">SOFTWARE ENGINEER · 2027 GRAD</span>
+        <span className="k-logo-line">
+          SOFTWARE ENGINEER<span className="k-hide-xs"> · 2027 GRAD</span>
+        </span>
       </a>
 
       <div className="k-tab">
         {isOwner && onOpenEditor && (
           <button
             type="button"
-            className="k-switch-btn"
+            className="k-switch-btn k-edit-btn"
             onClick={onOpenEditor}
             data-cursor="Edit"
+            aria-label="Edit Portfolio Data"
           >
-            ✎ Edit Portfolio Data
+            ✎ Edit<span className="k-hide-sm"> Portfolio Data</span>
           </button>
         )}
 
@@ -148,7 +175,7 @@ export default function KerbNav({ navItems = [], personaName = 'PORTFOLIO', onOp
               <span className="k-tab-dots" aria-hidden>
                 <i />
               </span>
-              ⇄ {personaName}
+              <span className="k-switch-label">⇄ {personaName}</span>
             </button>
           </Magnetic>
 
@@ -213,8 +240,18 @@ export default function KerbNav({ navItems = [], personaName = 'PORTFOLIO', onOp
               type="button"
               className="k-tab-btn"
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((o) => !o)}
-              onFocus={() => setMenuOpen(true)}
+              onPointerDown={() => {
+                pointerFocusedRef.current = true;
+              }}
+              onClick={() => {
+                pointerFocusedRef.current = false;
+                setProfilesOpen(false);
+                setMenuOpen((o) => !o);
+              }}
+              onFocus={() => {
+                if (!pointerFocusedRef.current) setMenuOpen(true);
+                pointerFocusedRef.current = false;
+              }}
             >
               <span className="k-tab-dots" aria-hidden>
                 <i />

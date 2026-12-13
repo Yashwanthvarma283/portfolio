@@ -149,7 +149,7 @@ export default function WatchCertificateCase({ data }) {
           {items.map((cert, i) => {
             const big = wide ? active === i : i === active;
             const padTop = wide ? 168 : 158;
-            const scale = big ? (wide ? 1 : 0.88) : SMALL_SCALE;
+            const scale = wide ? (big ? 1 : SMALL_SCALE) : (big ? 0.72 : 0.62);
             const plateSrc =
               cert.image ||
               makeCutoutSvg(

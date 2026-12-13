@@ -111,6 +111,7 @@ export default function VoltTechStack({ data }) {
             return (
               <div
                 key={c.n || k}
+                className="volt-stack-holder"
                 style={{
                   position: 'sticky',
                   top: `calc(78px + ${k * 18}px)`,
@@ -127,7 +128,7 @@ export default function VoltTechStack({ data }) {
                     color: 'var(--snow)',
                     border: '1px solid rgba(244,241,234,0.16)',
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
                     overflow: 'hidden',
                     boxShadow: '0 28px 60px rgba(20,20,19,0.28)',
                     willChange: 'transform',
@@ -135,6 +136,7 @@ export default function VoltTechStack({ data }) {
                 >
                   {/* Left Visual Schematic Plate */}
                   <div
+                    className="volt-tech-media"
                     style={{
                       position: 'relative',
                       minHeight: 300,
@@ -211,6 +213,7 @@ export default function VoltTechStack({ data }) {
                       <div
                         style={{
                           display: 'flex',
+                          flexWrap: 'wrap',
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           gap: 12,

@@ -26,7 +26,10 @@ export default function KerbFooter({ data, navItems = [], personaLabel = '', onR
       start: 'top bottom',
       end: 'bottom bottom',
       scrub: true,
-      onUpdate: (s) => gsap.set(word.current, { x: (1 - s.progress) * -120 }),
+      onUpdate: (s) => {
+        const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+        gsap.set(word.current, { x: isMobile ? 0 : (1 - s.progress) * -120 });
+      },
     });
     return () => {
       st1.kill();

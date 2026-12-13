@@ -54,13 +54,14 @@ export default function CairnTrekArc({ data }) {
       />
 
       <div
+        className="cta-grid"
         style={{
           maxWidth: 1360,
           margin: '0 auto',
           position: 'relative',
           zIndex: 2,
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))',
           gap: 44,
           alignItems: 'center',
         }}
@@ -178,7 +179,7 @@ export default function CairnTrekArc({ data }) {
           </div>
 
           {/* Pager Dots */}
-          <div style={{ display: 'flex', gap: 10, marginTop: 22 }}>
+          <div className="cta-pager" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
             {items.map((k, i) => (
               <button
                 key={k.n}
@@ -203,6 +204,7 @@ export default function CairnTrekArc({ data }) {
 
         {/* Right: Orbital Wheel of Circular Project Orbs */}
         <div
+          className="cta-wheel-wrap"
           style={{
             position: 'relative',
             height: 480,
@@ -211,6 +213,17 @@ export default function CairnTrekArc({ data }) {
             justifyContent: 'center',
           }}
         >
+          <div
+            className="cta-wheel"
+            style={{
+              position: 'relative',
+              width: 480,
+              height: 480,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
           {/* Orbital Ring SVG */}
           <svg
             viewBox="0 0 480 480"
@@ -295,6 +308,7 @@ export default function CairnTrekArc({ data }) {
               </div>
             );
           })}
+          </div>
         </div>
       </div>
     </section>

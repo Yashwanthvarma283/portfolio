@@ -53,7 +53,7 @@ export default function ProfileGate({ onPick, reveal, origin, first }) {
         Yashwanth Varma Racharla · Select Profile
       </motion.p>
 
-      <div style={{ overflow: 'hidden', marginBottom: '48px' }}>
+      <div className="k-gate-head-wrap">
         <motion.h1
           initial={{ y: '110%' }}
           animate={{ y: reveal ? 0 : '110%' }}

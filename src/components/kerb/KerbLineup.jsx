@@ -237,6 +237,14 @@ export default function KerbLineup({ config }) {
           {config?.ghost || 'INTERNSHIPS · EXPERIENCE'}
         </div>
 
+        {/* Mobile Section Header (< 900px) */}
+        <div className="exp-mobile-head">
+          <p className="k-eyebrow">{config?.tag || 'Experience & Milestones'}</p>
+          <h2 className="k-h2" style={{ marginTop: 8 }}>
+            {config?.ghost ? config.ghost.split('·')[0].trim() : 'Experience'}
+          </h2>
+        </div>
+
         {/* Desktop 2-Column Focus Layout (>= 900px) */}
         <div className="exp-grid">
           {/* Left Column: Focus List */}
@@ -397,7 +405,7 @@ export default function KerbLineup({ config }) {
         <div className="exp-counter" aria-live="polite">
           <div className="exp-counter-num-wrap">
             <span key={activeIndex} className="exp-counter-num">
-              {pad2(activeIndex + 1)}
+              {activeIndex >= 0 ? pad2(activeIndex + 1) : '—'}
             </span>
           </div>
           <span className="exp-counter-sep">/</span>

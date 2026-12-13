@@ -64,11 +64,12 @@ export default function EmberRoastDial({ data }) {
       }}
     >
       <div
+        className="ember-dial-grid"
         style={{
           maxWidth: 1360,
           margin: '0 auto',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))',
           gap: 'clamp(36px, 5vw, 68px)',
           alignItems: 'center',
         }}
@@ -91,7 +92,7 @@ export default function EmberRoastDial({ data }) {
               border: '1px solid rgba(244,241,234,0.16)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
               <span
                 style={{
                   fontFamily: 'var(--font-display)',
@@ -155,6 +156,7 @@ export default function EmberRoastDial({ data }) {
 
         {/* Right: Half-Circle Gauge + Rotating Drum */}
         <div
+          className="ember-dial-stage"
           style={{
             position: 'relative',
             width: '100%',

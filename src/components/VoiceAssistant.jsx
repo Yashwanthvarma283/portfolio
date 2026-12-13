@@ -268,12 +268,12 @@ export default function VoiceAssistant({ personaId }) {
               exit={{ opacity: 0, scale: 0.86, y: 18 }}
               transition={SPRING}
               style={{ transformOrigin: 'bottom right' }}
-              className="relative w-[min(92vw,376px)] rounded-[32px] bg-[rgba(12,10,22,0.92)] backdrop-blur-3xl backdrop-saturate-150 border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.58)] text-white overflow-hidden px-6 pt-7 pb-5"
+              className="relative w-[min(92vw,376px)] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[32px] bg-[rgba(12,10,22,0.92)] backdrop-blur-3xl backdrop-saturate-150 border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.58)] text-white px-5 sm:px-6 pt-7 pb-5"
             >
               <button
                 onClick={closePanel}
                 aria-label="Close assistant"
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors btn-press"
+                className="absolute top-4 right-4 w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors btn-press"
               >
                 <X size={14} weight="bold" />
               </button>

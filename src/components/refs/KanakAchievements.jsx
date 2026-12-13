@@ -7,6 +7,7 @@ const ITEM_HEIGHT = 124;
 function CgpaSeal({ data, pathId, size = 148 }) {
   return (
     <svg
+      className="ka-seal-svg"
       viewBox="0 0 220 220"
       width={size}
       height={size}
@@ -448,7 +449,7 @@ export default function KanakAchievements({ data }) {
         <div className="exp-counter" aria-live="polite">
           <div className="exp-counter-num-wrap">
             <span key={activeIndex} className="exp-counter-num">
-              {pad2(Math.max(0, activeIndex) + 1)}
+              {activeIndex >= 0 ? pad2(activeIndex + 1) : '—'}
             </span>
           </div>
           <span className="exp-counter-sep">/</span>

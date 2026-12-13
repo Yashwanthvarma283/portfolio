@@ -122,7 +122,7 @@ export default function CairnDepartureBoard({ data }) {
 
         {/* Table Header */}
         <div
-          className="t-mono"
+          className="t-mono cairn-table-head"
           style={{
             display: 'grid',
             gridTemplateColumns: '110px 1.5fr 1.2fr 120px 190px 210px',
@@ -251,7 +251,7 @@ export default function CairnDepartureBoard({ data }) {
                 </div>
 
                 {/* Action buttons */}
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
+                <div className="cairn-trow-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
                   {r.github && (
                     <a
                       href={r.github}

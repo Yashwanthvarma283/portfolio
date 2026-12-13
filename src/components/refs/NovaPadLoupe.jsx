@@ -117,11 +117,12 @@ export default function NovaPadLoupe({ data }) {
       }}
     >
       <div
+        className="nova-loupe-grid"
         style={{
           maxWidth: 1360,
           margin: '0 auto',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))',
           gap: 'clamp(32px, 4vw, 56px)',
           alignItems: 'center',
         }}
@@ -129,9 +130,11 @@ export default function NovaPadLoupe({ data }) {
         {/* Left: Schematic Card with 2.4x Optical Lens */}
         <div
           ref={cardRef}
+          className="nova-loupe-card"
           onPointerEnter={() => setIsHovering(true)}
           onPointerLeave={() => setIsHovering(false)}
           onPointerMove={handlePointerMove}
+          onPointerDown={handlePointerMove}
           data-cursor="MAGNIFY 2.4×"
           style={{
             position: 'relative',
@@ -186,6 +189,7 @@ export default function NovaPadLoupe({ data }) {
           {/* 2.4x Magnifying Lens */}
           <div
             ref={lensRef}
+            className="nova-loupe-lens"
             style={{
               pointerEvents: 'none',
               position: 'absolute',
@@ -218,7 +222,7 @@ export default function NovaPadLoupe({ data }) {
           </div>
 
           <span
-            className="t-mono"
+            className="t-mono nova-loupe-badge-l"
             style={{
               position: 'absolute',
               bottom: 16,
@@ -232,7 +236,7 @@ export default function NovaPadLoupe({ data }) {
             × {ZOOM.toFixed(1)} · OPTICAL ARCHITECTURE LOUPE
           </span>
           <span
-            className="t-mono"
+            className="t-mono nova-loupe-badge-r"
             style={{
               position: 'absolute',
               bottom: 16,

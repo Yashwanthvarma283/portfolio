@@ -37,6 +37,7 @@ export default function OwnerSignIn({ onClose, onSuccess }) {
       aria-label="Owner sign-in"
     >
       <div
+        className="osign-card"
         style={{
           width: '100%',
           maxWidth: '440px',
@@ -50,6 +51,7 @@ export default function OwnerSignIn({ onClose, onSuccess }) {
       >
         <button
           type="button"
+          className="osign-close"
           onClick={onClose}
           aria-label="Close"
           style={{
@@ -96,6 +98,7 @@ export default function OwnerSignIn({ onClose, onSuccess }) {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Owner Email"
               aria-label="Email"
+              className="osign-input"
               style={{
                 width: '100%',
                 background: '#16181D',
@@ -114,6 +117,7 @@ export default function OwnerSignIn({ onClose, onSuccess }) {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Owner Password"
               aria-label="Password"
+              className="osign-input"
               style={{
                 width: '100%',
                 background: '#16181D',

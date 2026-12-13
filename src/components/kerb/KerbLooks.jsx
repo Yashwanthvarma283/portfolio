@@ -19,12 +19,15 @@ export default function KerbLooks({ config }) {
     (p) => {
       const a = smooth(seg(p, 0.02, 0.3)) - smooth(seg(p, 0.46, 0.58));
       const b = smooth(seg(p, 0.62, 0.88));
+      const spread = typeof window !== 'undefined' && window.innerWidth < 768 ? 0.36 : 1;
       groups.forEach((lk, li) => {
         const v = li === 0 ? a : b;
         (lk.pieces || []).forEach((pc, pi) => {
           const el = els.current[li * 3 + pi];
           if (!el) return;
-          const [x, y, r] = (pc.look || '0,0,0').split(',').map(Number);
+          const [rawX, rawY, r] = (pc.look || '0,0,0').split(',').map(Number);
+          const x = rawX * spread;
+          const y = rawY * spread;
           const [px, py, pr] = PILE[pi % PILE.length];
           el.style.transform = `translate(${lerp(px, x, v).toFixed(1)}px, ${lerp(py, y, v).toFixed(1)}px) rotate(${lerp(pr, r, v).toFixed(2)}deg)`;
           el.style.opacity = li === 0 ? (p > 0.55 ? '0' : '1') : v > 0.001 ? '1' : '0';

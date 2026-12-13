@@ -62,7 +62,7 @@ export default function KanakFestiveFan({ data }) {
         <p style={{ marginTop: 14, fontSize: 15, color: 'rgba(244,241,234,0.72)' }}>
           {data.offer || 'HOVER ANY CARD IN THE DECK TO SPREAD THE FAN & INSPECT CREDENTIAL TELEMETRY'}
         </p>
-        <div style={{ marginTop: 16 }}>
+        <div className="kanak-fan-toggle" style={{ marginTop: 16 }}>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -82,13 +82,14 @@ export default function KanakFestiveFan({ data }) {
 
       {/* Interactive 5-Card Fan Container */}
       <div
+        className="kanak-fan-stage"
         style={{
           position: 'relative',
           height: 490,
           marginTop: 48,
         }}
       >
-        <div style={{ position: 'absolute', left: '50%', top: 24 }}>
+        <div className="kanak-fan-center" style={{ position: 'absolute', left: '50%', top: 24 }}>
           {cards.map((c, i) => {
             const mid = (cards.length - 1) / 2;
             const d = i - mid;
@@ -114,6 +115,7 @@ export default function KanakFestiveFan({ data }) {
             return (
               <figure
                 key={c.name + i}
+                className="kanak-fan-card"
                 onMouseEnter={() => enter(i)}
                 onMouseLeave={leave}
                 onClick={() => {

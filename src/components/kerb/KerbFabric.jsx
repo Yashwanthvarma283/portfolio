@@ -96,6 +96,7 @@ export default function KerbFabric({ config }) {
               data-cursor="Zoom"
               onMouseEnter={() => setZoom(f.id)}
               onMouseLeave={() => setZoom(null)}
+              onClick={() => setZoom((z) => (z === f.id ? null : f.id))}
               onFocus={() => setZoom(f.id)}
               onBlur={() => setZoom(null)}
             >

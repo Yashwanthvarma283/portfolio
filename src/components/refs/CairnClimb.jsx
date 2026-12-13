@@ -93,15 +93,17 @@ export default function CairnClimb({ data }) {
         </div>
 
         <div
+          className="cairn-climb-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: 40,
             alignItems: 'start',
           }}
         >
           {/* Left: Vertical Rope & Camp Stations */}
           <div
+            className="cairn-climb-rope"
             style={{
               position: 'relative',
               paddingLeft: 36,
@@ -129,6 +131,7 @@ export default function CairnClimb({ data }) {
                 >
                   {/* Rope Knot Pin */}
                   <span
+                    className="cairn-climb-knot"
                     style={{
                       position: 'absolute',
                       left: -45,
@@ -183,6 +186,7 @@ export default function CairnClimb({ data }) {
 
           {/* Right: Cairnline Altitude HUD + Ridge Topographic SVG */}
           <div
+            className="cairn-climb-hud"
             style={{
               background: 'rgba(244,241,234,0.04)',
               border: '1px solid rgba(244,241,234,0.18)',
@@ -260,6 +264,7 @@ export default function CairnClimb({ data }) {
 
             {/* HUD Grid */}
             <div
+              className="cairn-climb-metrics"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, 1fr)',

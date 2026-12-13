@@ -100,11 +100,12 @@ export default function TidemarkLevels({ data }) {
       }}
     >
       <div
+        className="tm-grid"
         style={{
           maxWidth: 1360,
           margin: '0 auto',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))',
           gap: 'clamp(36px, 5vw, 68px)',
           alignItems: 'center',
         }}
@@ -151,10 +152,12 @@ export default function TidemarkLevels({ data }) {
               </g>
             </svg>
             <div
-              className="t-mono"
+              className="t-mono tm-wave-foot"
               style={{
                 display: 'flex',
+                flexWrap: 'wrap',
                 justifyContent: 'space-between',
+                gap: 8,
                 color: 'var(--snow)',
                 paddingTop: 10,
                 borderTop: '1px solid rgba(244,241,234,0.16)',
@@ -184,7 +187,7 @@ export default function TidemarkLevels({ data }) {
                   transition: 'all 0.25s ease',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
+                <div className="tm-row-head" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
                     <span
                       style={{

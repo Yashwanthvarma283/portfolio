@@ -13,7 +13,7 @@ export default function WatchBento({ data }) {
   const perks = data.perks || [];
   const figures = data.figures || [];
 
-  const renderPhotoTile = (t, idx, spanStyle = {}) => {
+  const renderPhotoTile = (t, idx, className = '') => {
     const src =
       t.image ||
       makeArchitectureSvg({
@@ -27,6 +27,7 @@ export default function WatchBento({ data }) {
     return (
       <div
         key={t.title + idx}
+        className={className}
         style={{
           position: 'relative',
           minHeight: 250,
@@ -34,7 +35,6 @@ export default function WatchBento({ data }) {
           background: 'var(--ink)',
           color: 'var(--snow)',
           border: '1px solid var(--line-strong)',
-          ...spanStyle,
         }}
       >
         <img
@@ -155,14 +155,15 @@ export default function WatchBento({ data }) {
         {/* 4-Column Privilege Bento Grid */}
         {tiles.length >= 3 && perks.length >= 3 && (
           <div
+            className="wb-bento-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
               gap: 16,
               marginBottom: 72,
             }}
           >
-            {renderPhotoTile(tiles[0], 0, { gridColumn: 'span 2' })}
+            {renderPhotoTile(tiles[0], 0, 'wb-tile-span2')}
             {renderPerkTile(perks[0], 0)}
             {renderPerkTile(perks[1], 1)}
             {renderPhotoTile(tiles[1], 1)}
@@ -174,9 +175,10 @@ export default function WatchBento({ data }) {
         {/* Roman-Numeral Catalogue Specsheet (from Day 1 Specsheet.tsx) */}
         {figures.length > 0 && (
           <div
+            className="wb-spec-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
               gap: 44,
               alignItems: 'start',
             }}
@@ -199,6 +201,7 @@ export default function WatchBento({ data }) {
               {figures.map((r) => (
                 <div
                   key={r.label}
+                  className="wb-spec-row"
                   style={{
                     display: 'grid',
                     gridTemplateColumns: '48px minmax(180px, 1fr) 1.2fr',
@@ -209,6 +212,7 @@ export default function WatchBento({ data }) {
                   }}
                 >
                   <span
+                    className="wb-spec-num"
                     style={{
                       fontFamily: 'var(--font-display)',
                       fontSize: 16,
@@ -217,7 +221,7 @@ export default function WatchBento({ data }) {
                   >
                     {r.n}
                   </span>
-                  <div>
+                  <div className="wb-spec-val">
                     <span
                       style={{
                         fontFamily: 'var(--font-display)',
@@ -233,7 +237,7 @@ export default function WatchBento({ data }) {
                       {r.label}
                     </span>
                   </div>
-                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: 'var(--muted)' }}>{r.note}</p>
+                  <p className="wb-spec-note" style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: 'var(--muted)' }}>{r.note}</p>
                 </div>
               ))}
             </div>

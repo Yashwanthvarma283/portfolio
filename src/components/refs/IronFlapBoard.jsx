@@ -105,6 +105,7 @@ export default function IronFlapBoard({ data }) {
         </div>
 
         <div
+          className="iron-flap-layout"
           style={{
             display: 'grid',
             gridTemplateColumns: 'minmax(0, 1fr) 340px',
@@ -114,6 +115,7 @@ export default function IronFlapBoard({ data }) {
         >
           {/* Split-Flap Dark Board */}
           <div
+            className="iron-flap-board"
             style={{
               background: 'var(--ink)',
               color: 'var(--snow)',
@@ -285,27 +287,27 @@ export default function IronFlapBoard({ data }) {
                 gap: 12,
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                 <dt className="t-mono" style={{ color: 'var(--muted)' }}>WINDOW</dt>
-                <dd className="t-mono" style={{ margin: 0, fontWeight: 700 }}>
+                <dd className="t-mono" style={{ margin: 0, fontWeight: 700, textAlign: 'right' }}>
                   {days[currentCell[0]]} · {times[currentCell[1]]}
                 </dd>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                 <dt className="t-mono" style={{ color: 'var(--muted)' }}>TRACK</dt>
-                <dd className="t-mono" style={{ margin: 0, fontWeight: 700 }}>
+                <dd className="t-mono" style={{ margin: 0, fontWeight: 700, textAlign: 'right' }}>
                   {currentCell[4] || 'R&D / PRODUCTION'}
                 </dd>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                 <dt className="t-mono" style={{ color: 'var(--muted)' }}>STACK</dt>
-                <dd className="t-mono" style={{ margin: 0, fontWeight: 700 }}>
+                <dd className="t-mono" style={{ margin: 0, fontWeight: 700, textAlign: 'right' }}>
                   {currentCell[5] || 'PYTHON · REACT · AI'}
                 </dd>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                 <dt className="t-mono" style={{ color: 'var(--muted)' }}>AVAILABILITY</dt>
-                <dd className="t-mono" style={{ margin: 0, color: 'var(--orange)', fontWeight: 700 }}>
+                <dd className="t-mono" style={{ margin: 0, color: 'var(--orange)', fontWeight: 700, textAlign: 'right' }}>
                   {spotsLeft} SLOTS OPEN
                 </dd>
               </div>

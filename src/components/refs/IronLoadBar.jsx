@@ -100,7 +100,7 @@ export default function IronLoadBar({ data }) {
             </p>
           </div>
 
-          <div style={{ textAlign: 'right' }}>
+          <div className="ilb-score" style={{ textAlign: 'right' }}>
             <p className="t-mono" style={{ color: 'rgba(244,241,234,0.55)', margin: 0 }}>
               TOTAL STACK CAPACITY
             </p>
@@ -206,6 +206,7 @@ export default function IronLoadBar({ data }) {
 
         {/* Interactive Plate Legend Strip */}
         <div
+          className="ilb-legend"
           style={{
             display: 'grid',
             gridTemplateColumns: `repeat(${plates.length + 1}, minmax(140px, 1fr))`,
